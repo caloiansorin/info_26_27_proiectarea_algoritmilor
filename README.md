@@ -27,6 +27,7 @@ Acest repository conține implementări în **Python** ale principalilor algorit
 | Radix Sort | O(d(n + k)) | O(d(n + k)) |
 | Heap Sort | O(n log n) | O(n log n) |
 | Tree Sort (BST neechilibrat) | O(n log n) | O(n²) |
+| Flipping Sort | O(n²) | O(n²) |
 
 Complexitățile pentru Bucket Sort și Radix Sort depind de implementare și de distribuția datelor.
 
