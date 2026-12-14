@@ -1,0 +1,51 @@
+def counting_sort_dupa_cifra(arr, exponent):
+    n = len(arr)
+    rezultat = [0] * n
+    frecventa = [0] * 10
+
+    for i in range(n):
+        cifra = (arr[i] // exponent) % 10
+        frecventa[cifra] += 1
+
+    for i in range(1, 10):
+        frecventa[i] += frecventa[i - 1]
+
+    for i in range(n - 1, -1, -1):
+        cifra = (arr[i] // exponent) % 10
+        pozitie = frecventa[cifra] - 1
+        rezultat[pozitie] = arr[i]
+        frecventa[cifra] -= 1
+
+    for i in range(n):
+        arr[i] = rezultat[i]
+
+def radix_sort_pozitive(arr):
+    if not arr:
+        return arr
+        
+    valoare_maxima = max(arr)
+    exponent = 1
+
+    while valoare_maxima // exponent > 0:
+        counting_sort_dupa_cifra(arr, exponent)
+        exponent *= 10
+
+    return arr
+
+def radix_sort(arr):
+    negative = [-x for x in arr if x < 0]
+    pozitive = [x for x in arr if x >= 0]
+
+    radix_sort_pozitive(negative)
+    radix_sort_pozitive(pozitive)
+
+    negative_sortate = [-x for x in reversed(negative)]
+    arr[:] = negative_sortate + pozitive
+    return arr
+
+date_intrare = input("Introdu numerele intregi separate prin spatiu: ")
+numere = [int(x) for x in date_intrare.split()]
+
+print("Lista initiala:", numere)
+radix_sort(numere)
+print("Lista sortata:", numere)
