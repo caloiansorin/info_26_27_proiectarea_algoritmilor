@@ -1,0 +1,12 @@
+def cautareSecventiala(v, cautat) :
+    for i in range(len(v)) :
+        if v[i] == cautat :
+            return i
+    return -1
+
+vector = [1, 3, 6, 5, 12, 3]
+cautat = 3
+
+tinta = cautareSecventiala(vector,cautat)
+
+print(f"Elementul {cautat} se aflata pe pozitia {tinta}")

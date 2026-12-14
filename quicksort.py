@@ -11,7 +11,7 @@ def Gaseste_Maxim(A, st, dr) :
             max_idx = j
     return max_idx
 
-def Pancake_Sort(A, st, dr) :
+def Flip_Sort(A, st, dr) :
     for i in range(dr, st, -1) :
         max_idx = Gaseste_Maxim(A, st, i)
         
@@ -22,5 +22,12 @@ def Pancake_Sort(A, st, dr) :
         
         
 vector = [3, 2, 4, 1, 5]
-Pancake_Sort(vector, 0, len(vector) - 1)
+Flip_Sort(vector, 0, len(vector) - 1)
 print(vector)
+
+Construm o aplicatie WinForms
+In aplicatie, v- om utiliza sabloanele de proiectare : Adapter.
+Se va vedea in prima istanta fisierul 2_adapter_pattern
+Se va construi un model asemanator cu cel din acest fisier, in care este simulat un sistem de placi.
+Modelul se va prelua din fisierul 1 adapter pattern c#
+Pentru plata cu paypall si pentru plata cu stripe + un adaptor pentru plata cu telefonul
